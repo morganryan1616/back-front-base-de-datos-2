@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahía Motors — Dashboard de Inteligencia de Datos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="header-left">
+      <span class="brand-logo">BAHÍA MOTORS</span>
+      <span class="brand-tag">Honda Red Edition</span>
+    </div>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link active">
+        <i class="fas fa-chart-bar"></i> Dashboard
+      </a>
+      <a href="diagrama.html" class="nav-link">
+        <i class="fas fa-sitemap"></i> Diagrama BD
+      </a>
+    </nav>
+    <div class="header-right">
+      <span class="update-badge">
+        <i class="fas fa-circle-dot"></i> Live
+      </span>
+      <span id="last-updated" class="update-time">—</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ SECTION: KPIs ══ -->
+    <section class="section-kpi">
+      <div class="section-label">
+        <i class="fas fa-gauge-high"></i> KPIs — Campañas de Marketing
+      </div>
+      <div class="kpi-grid">
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <i class="fas fa-chart-line kpi-icon"></i>
+            <span class="kpi-badge kpi-badge--up"><i class="fas fa-arrow-up"></i> +12%</span>
+          </div>
+          <div class="kpi-value" id="kpi-roi" data-target="">—</div>
+          <div class="kpi-label">ROI Total de Campañas</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <i class="fas fa-dollar-sign kpi-icon"></i>
+            <span class="kpi-badge kpi-badge--neutral"><i class="fas fa-minus"></i> Estable</span>
+          </div>
+          <div class="kpi-value" id="kpi-inversion" data-target="">—</div>
+          <div class="kpi-label">Inversión Total</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <i class="fas fa-trophy kpi-icon"></i>
+            <span class="kpi-badge kpi-badge--up"><i class="fas fa-arrow-up"></i> +8%</span>
+          </div>
+          <div class="kpi-value" id="kpi-retorno" data-target="">—</div>
+          <div class="kpi-label">Retorno Generado</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ SECTION: CHARTS FILA 1 ══ -->
+    <section class="section-charts">
+      <div class="section-label">
+        <i class="fas fa-chart-column"></i> Análisis de Ventas
+      </div>
+      <div class="charts-grid">
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Ventas Consolidadas por Región</h2>
+            <span class="chart-source"><i class="fas fa-file-csv"></i> ventas_region.csv</span>
+          </div>
+          <div class="chart-wrap" id="wrap-region">
+            <canvas id="chartRegion"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Evolución de Ventas por Vendedor</h2>
+            <span class="chart-source"><i class="fas fa-file-csv"></i> ventas_vendedor.csv</span>
+          </div>
+          <div class="chart-wrap" id="wrap-vendedor">
+            <canvas id="chartVendedor"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ SECTION: CHARTS FILA 2 ══ -->
+    <section class="section-charts">
+      <div class="charts-grid charts-grid--3">
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">ROI por Campaña</h2>
+            <span class="chart-source"><i class="fas fa-file-csv"></i> roi_campanas.csv</span>
+          </div>
+          <div class="chart-wrap chart-wrap--sm" id="wrap-donut">
+            <canvas id="chartDonut"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card--span2">
+          <div class="chart-header">
+            <h2 class="chart-title">Cumplimiento de Meta por Vendedor</h2>
+            <span class="chart-source"><i class="fas fa-file-csv"></i> ventas_vendedor.csv</span>
+          </div>
+          <div id="cumplimiento-wrap" class="cumplimiento-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ SECTION: TABLA CAMPAÑAS ══ -->
+    <section class="section-table">
+      <div class="section-label">
+        <i class="fas fa-table"></i> Detalle de Campañas
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table id="tabla-campanas">
+            <thead>
+              <tr>
+                <th>Campaña</th>
+                <th>Periodo</th>
+                <th class="num">Inversión</th>
+                <th class="num">Retorno</th>
+                <th class="num">ROI %</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-campanas">
+              <tr><td colspan="6" class="loading-row"><i class="fas fa-spinner fa-spin"></i> Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION: STORYTELLING ══ -->
+    <section class="section-story">
+      <h2>Bahía Motors optimiza sus ventas y campañas con inteligencia de datos</h2>
+      <div class="story-grid">
+
+        <div class="story-item">
+          <div class="story-icon-wrap"><i class="fas fa-bolt"></i></div>
+          <div>
+            <h3>Rapidez</h3>
+            <p>Consultas en tiempo real desde SQL Server directamente al navegador</p>
+          </div>
+        </div>
+
+        <div class="story-item">
+          <div class="story-icon-wrap"><i class="fas fa-crosshairs"></i></div>
+          <div>
+            <h3>Precisión</h3>
+            <p>Datos confiables directamente desde procedimientos almacenados certificados</p>
+          </div>
+        </div>
+
+        <div class="story-item">
+          <div class="story-icon-wrap"><i class="fas fa-robot"></i></div>
+          <div>
+            <h3>Automatización</h3>
+            <p>CSV generados automáticamente, gráficos actualizados al instante sin código</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2025 Bahía Motors · Powered by SQL Server + Chart.js + D3.js</span>
+      <span class="footer-links">
+        <a href="diagrama.html"><i class="fas fa-sitemap"></i> Ver Diagrama BD</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
